@@ -1,5 +1,6 @@
 import { createMocks } from 'node-mocks-http';
 import {
+  getRsvp,
   createRsvp,
   updateRsvp,
   deleteRsvp,
@@ -14,6 +15,33 @@ jest.mock('../src/models/Event', () => ({
 describe('RSVP API', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+  });
+
+  describe('GET /api/rsvp', () => {
+    it.each([
+      ['mixed', [null, { _id: 'live', name: 'Live' }], ['live']],
+      ['all deleted', [null, null], []],
+      ['empty', [], []],
+    ])(
+      'returns only surviving events for %s records',
+      async (_, events, ids) => {
+        const { req, res } = createMocks({ method: 'GET' });
+        req.userId = 'attendee';
+        Rsvp.find = jest.fn().mockReturnValue({
+          populate: jest
+            .fn()
+            .mockResolvedValue(events.map((eventId) => ({ eventId }))),
+        });
+
+        await getRsvp(req, res);
+
+        expect(Rsvp.find).toHaveBeenCalledWith({ userId: 'attendee' });
+        expect(res._getStatusCode()).toBe(200);
+        expect(res._getJSONData().events.map((event) => event._id)).toEqual(
+          ids
+        );
+      }
+    );
   });
 
   describe('POST /api/rsvp', () => {

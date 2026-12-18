@@ -16,6 +16,7 @@ jest.mock('../src/models/index', () => {
     Event,
     Rsvp: {
       findOneAndUpdate: jest.fn(),
+      deleteMany: jest.fn(),
     },
   };
 });
@@ -100,6 +101,7 @@ describe('Event controller authorization', () => {
 
     expect(res._getStatusCode()).toBe(200);
     expect(event.deleteOne).toHaveBeenCalledTimes(1);
+    expect(Rsvp.deleteMany).toHaveBeenCalledWith({ eventId: EVENT_ID });
   });
 
   it('rejects event deletion from non-organizers', async () => {
@@ -117,6 +119,7 @@ describe('Event controller authorization', () => {
     expect(res._getStatusCode()).toBe(403);
     expect(res._getJSONData()).toEqual({ message: 'Forbidden' });
     expect(event.deleteOne).not.toHaveBeenCalled();
+    expect(Rsvp.deleteMany).not.toHaveBeenCalled();
   });
 
   it('ignores client-supplied attendees when creating an event', async () => {

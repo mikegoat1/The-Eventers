@@ -24,6 +24,11 @@ export default [
   {
     ignores: ['.next/**', 'coverage/**', 'node_modules/**', 'out/**'],
   },
+  { settings: { react: { version: 'detect' } } },
+  {
+    files: ['scripts/**/*.cjs'],
+    languageOptions: { globals: cleanGlobals(globals.node) },
+  },
   ...compat.extends(
     'eslint:recommended',
     'plugin:react/recommended',
@@ -57,12 +62,6 @@ export default [
         babelOptions: {
           presets: ['@babel/preset-react'],
         },
-      },
-    },
-
-    settings: {
-      react: {
-        version: 'detect',
       },
     },
 

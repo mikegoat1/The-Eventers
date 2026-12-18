@@ -79,7 +79,8 @@ const EventCarousel = ({ user, filterCategory, maxItems, title }) => {
   };
 
   return (
-    <Box sx={{ mt: 4, px: 2, mb: 4 }}>
+    // Slick positions its navigation buttons 25px outside the slide track.
+    <Box sx={{ mt: 4, px: 4, mb: 4 }}>
       <Typography
         variant="h5"
         component="h2"

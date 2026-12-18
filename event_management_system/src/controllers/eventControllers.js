@@ -173,6 +173,7 @@ export const deleteEvent = async (req, res, id) => {
       return res.status(403).json({ message: 'Forbidden' });
     }
     await event.deleteOne();
+    await Rsvp.deleteMany({ eventId: id });
     res.status(200).json({ message: 'Event deleted' });
   } catch (error) {
     console.error('Error deleting event:', error);

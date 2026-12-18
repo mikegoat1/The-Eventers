@@ -19,20 +19,22 @@ export const getRsvp = async (req, res) => {
       return res.status(401).json({ message: 'Unauthorized' });
     }
 
-    const rsvp = await Rsvp.find({ userId }).populate('eventId');
+    const rsvps = await Rsvp.find({ userId }).populate('eventId');
 
-    const events = rsvp.map((rsvp) => {
-      const event = rsvp.eventId;
-      return {
-        _id: event._id.toString(),
-        name: event.name,
-        date: event.date,
-        description: event.description,
-        category: event.category,
-        location: event.location,
-        attendees: event.attendees || [],
-      };
-    });
+    // Populating a deleted event returns null for older or concurrent RSVPs.
+    const events = rsvps
+      .filter(({ eventId }) => eventId != null)
+      .map(({ eventId: event }) => {
+        return {
+          _id: event._id.toString(),
+          name: event.name,
+          date: event.date,
+          description: event.description,
+          category: event.category,
+          location: event.location,
+          attendees: event.attendees || [],
+        };
+      });
 
     res.status(200).json({ events });
   } catch (error) {
