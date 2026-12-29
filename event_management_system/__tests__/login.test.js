@@ -1,5 +1,5 @@
 import { createMocks } from 'node-mocks-http';
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import loginHandler from '../src/pages/api/auth/login/index.js';
 import User from '../src/models/User';
 

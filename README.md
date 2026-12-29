@@ -8,7 +8,7 @@ The Event Management System is a platform designed to simplify the organization 
 ## Tech Stack
 
 ### Backend
-- **Technologies**: Next.js API routes (Node.js), MongoDB with Mongoose, JWT, bcrypt, express-validator
+- **Technologies**: Next.js API routes (Node.js), MongoDB with Mongoose, JWT, bcryptjs, express-validator
 - **Features**: Authentication, event management, RSVPs, reminders, event messages, search, analytics
 
 ### Frontend
