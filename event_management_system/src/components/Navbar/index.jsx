@@ -64,7 +64,10 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
     transition: theme.transitions.create('width'),
     width: '100%',
     [theme.breakpoints.up('md')]: {
-      width: '40ch',
+      width: '16ch',
+    },
+    [theme.breakpoints.up('lg')]: {
+      width: '36ch',
     },
   },
 }));
@@ -84,6 +87,7 @@ const Navbar = ({ title, user = null }) => {
   const [reminderMenuAnchorEl, setReminderMenuAnchorEl] = useState(null);
   const [query, setQuery] = useState('');
   const [searchEventResults, setSearchEventResults] = useState([]);
+  const [searchMessage, setSearchMessage] = useState('');
   const [searchFocused, setSearchFocused] = useState(false);
   const [dueReminders, setDueReminders] = useState([]);
   const [reminderError, setReminderError] = useState('');
@@ -110,15 +114,29 @@ const Navbar = ({ title, user = null }) => {
   }, [user]);
 
   useEffect(() => {
+    let ignore = false;
+    setSearchEventResults([]);
+    setSearchMessage('');
     const delayDebounce = setTimeout(() => {
-      if (query.length > 1) {
+      if (query.trim().length > 1) {
         axios
           .get(`/search?keyword=${encodeURIComponent(query)}`)
-          .then((res) => setSearchEventResults(res.data))
-          .catch((err) => console.error('Error fetching search results:', err));
+          .then((res) => {
+            if (ignore) return;
+            setSearchEventResults(res.data.slice(0, 8));
+            setSearchMessage(res.data.length === 0 ? 'No events found' : '');
+          })
+          .catch((err) => {
+            if (ignore) return;
+            console.error('Error fetching search results:', err);
+            setSearchMessage('Search is unavailable. Please try again.');
+          });
       }
     }, 500);
-    return () => clearTimeout(delayDebounce);
+    return () => {
+      ignore = true;
+      clearTimeout(delayDebounce);
+    };
   }, [query]);
 
   useEffect(() => {
@@ -234,15 +252,19 @@ const Navbar = ({ title, user = null }) => {
               open={open}
               onClose={handleClose}
             >
-              <MenuItem sx={{ color: 'text.primary' }} onClick={loginOnClick}>
-                Login
-              </MenuItem>
-              <MenuItem
-                sx={{ color: 'text.primary' }}
-                onClick={registerOnClick}
-              >
-                Register
-              </MenuItem>
+              {!user && (
+                <MenuItem sx={{ color: 'text.primary' }} onClick={loginOnClick}>
+                  Login
+                </MenuItem>
+              )}
+              {!user && (
+                <MenuItem
+                  sx={{ color: 'text.primary' }}
+                  onClick={registerOnClick}
+                >
+                  Register
+                </MenuItem>
+              )}
               <MenuItem sx={{ color: 'text.primary' }} onClick={goHome}>
                 Home
               </MenuItem>
@@ -253,7 +275,14 @@ const Navbar = ({ title, user = null }) => {
                 Calendar
               </MenuItem>
             </Menu>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 1,
+                flexShrink: 0,
+              }}
+            >
               <Typography
                 className="navbarTitle"
                 variant="h6"
@@ -291,7 +320,7 @@ const Navbar = ({ title, user = null }) => {
                 />
                 {searchFocused &&
                   query.length > 0 &&
-                  searchEventResults.length > 0 && (
+                  (searchEventResults.length > 0 || searchMessage) && (
                     <Box
                       sx={{
                         borderRadius: '2%',
@@ -308,6 +337,11 @@ const Navbar = ({ title, user = null }) => {
                         p: 1,
                       }}
                     >
+                      {searchMessage && (
+                        <Typography variant="body2" role="status" sx={{ p: 1 }}>
+                          {searchMessage}
+                        </Typography>
+                      )}
                       {searchEventResults.map((event) => (
                         <MenuItem
                           key={event._id}

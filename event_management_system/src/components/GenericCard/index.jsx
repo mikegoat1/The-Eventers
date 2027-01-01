@@ -3,11 +3,10 @@ import PropTypes from 'prop-types';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
-import IconButton from '@mui/material/IconButton';
 import Box from '@mui/material/Box';
 import { useTheme } from '@mui/material/styles';
-import BookmarkAdd from '@mui/icons-material/BookmarkAddOutlined';
 import GenericButton from '@/components/GenericButton';
+import { getEventImage } from '@/utils/events';
 
 // Deterministically map a category to one of the three Block Party sticker
 // fills (green / orange / honey) — all drawn from theme tokens.
@@ -64,9 +63,9 @@ const GenericCard = ({
       >
         <Box
           component="img"
-          src={image || '/Assets/heroImage.png'}
+          src={image || getEventImage(category)}
           loading="lazy"
-          alt={name}
+          alt=""
           sx={{
             width: '100%',
             height: '100%',
@@ -97,21 +96,6 @@ const GenericCard = ({
             {category}
           </Box>
         )}
-        <IconButton
-          aria-label="bookmark event"
-          size="small"
-          sx={{
-            position: 'absolute',
-            top: 10,
-            right: 10,
-            backgroundColor: 'background.paper',
-            border: theme.custom.surfaceBorder,
-            boxShadow: `2px 2px 0 ${theme.custom.surfaceBorderColor}`,
-            '&:hover': { backgroundColor: theme.custom.cream },
-          }}
-        >
-          <BookmarkAdd fontSize="small" />
-        </IconButton>
       </Box>
 
       <CardContent sx={{ p: 2 }}>
@@ -119,7 +103,12 @@ const GenericCard = ({
           {name}
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-          {date ? new Date(date).toLocaleString() : ''}
+          {date
+            ? new Date(date).toLocaleString([], {
+                dateStyle: 'medium',
+                timeStyle: 'short',
+              })
+            : ''}
         </Typography>
         <Typography variant="body2" sx={{ mt: 1 }}>
           {description || 'No description available.'}
@@ -142,7 +131,7 @@ const GenericCard = ({
                 Attendees
               </Typography>
               <Typography variant="body2" fontWeight={700}>
-                {attendees.length > 0 ? attendees.length : 'N/A'}
+                {attendees.length}
               </Typography>
             </Box>
           )}

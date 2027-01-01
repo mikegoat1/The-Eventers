@@ -10,6 +10,7 @@ import 'slick-carousel/slick/slick-theme.css';
 import { useRouter } from 'next/router';
 import axios from '../../lib/axios';
 import GenericButton from '../GenericButton';
+import { getEventImage, isUpcoming, sortUpcomingFirst } from '@/utils/events';
 
 // Deterministic category -> sticker fill, mirroring GenericCard.
 const categoryFill = (category, theme) => {
@@ -25,8 +26,9 @@ const categoryFill = (category, theme) => {
   return palette[hash];
 };
 
-const EventCarousel = ({ user, filterCategory, maxItems, title }) => {
+const EventCarousel = ({ filterCategory, maxItems, title }) => {
   const [carouselEvents, setCarouselEvents] = useState(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const router = useRouter();
   const theme = useTheme();
 
@@ -36,9 +38,17 @@ const EventCarousel = ({ user, filterCategory, maxItems, title }) => {
 
   const hasEvents = Array.isArray(carouselEvents) && carouselEvents.length > 0;
 
+  let emptyMessage = 'No upcoming events yet. Check back soon.';
+  if (loadFailed) {
+    emptyMessage = 'We could not load events. Please refresh to try again.';
+  } else if (carouselEvents === null) {
+    emptyMessage = 'Loading events...';
+  }
+
   const settings = {
     dots: true,
-    infinite: true,
+    // Looping a list shorter than the track makes slick show duplicates.
+    infinite: hasEvents && carouselEvents.length > 3,
     speed: 500,
     slidesToShow: 3,
     slidesToScroll: 1,
@@ -55,7 +65,9 @@ const EventCarousel = ({ user, filterCategory, maxItems, title }) => {
       if (!router.isReady) return;
       try {
         const res = await axios.get(`/events`);
-        let events = res.data;
+        let events = sortUpcomingFirst(res.data).filter((event) =>
+          isUpcoming(event)
+        );
 
         if (filterCategory) {
           events = events.filter((event) => event.category === filterCategory);
@@ -66,21 +78,29 @@ const EventCarousel = ({ user, filterCategory, maxItems, title }) => {
         setCarouselEvents(events);
       } catch (error) {
         console.error('Error fetching event:', error);
+        setLoadFailed(true);
       }
     };
     fetchEvent();
   }, [router.isReady]);
 
-  const handleJoinClick = () => {
-    router.push('/register');
-  };
-  const handleReserveClick = (eventId) => {
+  const handleViewClick = (eventId) => {
     router.push(`/events/${eventId}`);
   };
 
   return (
     // Slick positions its navigation buttons 25px outside the slide track.
-    <Box sx={{ mt: 4, px: 4, mb: 4 }}>
+    <Box
+      sx={{
+        mt: 4,
+        px: 4,
+        mb: 4,
+        // Slick's arrows are white by default, which disappears on cream.
+        '& .slick-prev::before, & .slick-next::before': {
+          color: 'text.primary',
+        },
+      }}
+    >
       <Typography
         variant="h5"
         component="h2"
@@ -93,9 +113,7 @@ const EventCarousel = ({ user, filterCategory, maxItems, title }) => {
         // Rendered outside <Slider>: react-slick clones its children to fill
         // slidesToShow, which would repeat the empty state once per slide.
         <Box sx={{ textAlign: 'center', py: 4 }}>
-          <Typography variant="body1">
-            No events available at the moment.
-          </Typography>
+          <Typography variant="body1">{emptyMessage}</Typography>
         </Box>
       ) : (
         <Slider {...settings}>
@@ -125,9 +143,9 @@ const EventCarousel = ({ user, filterCategory, maxItems, title }) => {
                   >
                     <Box
                       component="img"
-                      src={event.image || '/Assets/heroImage.png'}
+                      src={event.image || getEventImage(event.category)}
                       loading="lazy"
-                      alt={event.name}
+                      alt=""
                       sx={{
                         width: '100%',
                         height: '100%',
@@ -175,7 +193,10 @@ const EventCarousel = ({ user, filterCategory, maxItems, title }) => {
                       flexWrap="wrap"
                     >
                       <Typography variant="body2" color="text.secondary">
-                        {new Date(event.date).toLocaleString()}
+                        {new Date(event.date).toLocaleString([], {
+                          dateStyle: 'medium',
+                          timeStyle: 'short',
+                        })}
                       </Typography>
                       <Typography variant="body2" color="text.secondary">
                         · {event.location || 'N/A'}
@@ -188,19 +209,11 @@ const EventCarousel = ({ user, filterCategory, maxItems, title }) => {
                         justifyContent: 'flex-end',
                       }}
                     >
-                      {!user ? (
-                        <GenericButton
-                          text="Join Up"
-                          size="small"
-                          onClick={handleJoinClick}
-                        />
-                      ) : (
-                        <GenericButton
-                          text="Reserve"
-                          size="small"
-                          onClick={() => handleReserveClick(event._id)}
-                        />
-                      )}
+                      <GenericButton
+                        text="View event"
+                        size="small"
+                        onClick={() => handleViewClick(event._id)}
+                      />
                     </Box>
                   </Box>
                 </Card>
@@ -214,7 +227,6 @@ const EventCarousel = ({ user, filterCategory, maxItems, title }) => {
 };
 
 EventCarousel.propTypes = {
-  user: PropTypes.object,
   filterCategory: PropTypes.string,
   maxItems: PropTypes.number,
   title: PropTypes.string,

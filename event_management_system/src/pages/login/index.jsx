@@ -10,6 +10,7 @@ import InputBase from '@mui/material/InputBase';
 import Footer from '@/components/Footer';
 import Card from '@mui/material/Card';
 import Image from 'next/image';
+import Link from 'next/link';
 import Alert from '@mui/material/Alert';
 
 import { useRouter } from 'next/router';
@@ -191,7 +192,7 @@ const Login = () => {
               variant="h4"
               component="h2"
             >
-              Login Page
+              Welcome back
             </Typography>
             {submitError && (
               <Alert
@@ -208,9 +209,11 @@ const Login = () => {
             <form onSubmit={formik.handleSubmit}>
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 <InputBase
-                  type="username"
+                  type="text"
+                  autoComplete="username"
+                  inputProps={{ 'aria-label': 'Username' }}
                   name="username"
-                  placeholder="Email or Username"
+                  placeholder="Username"
                   onChange={formik.handleChange}
                   value={formik.values.username}
                   sx={fieldSx}
@@ -222,6 +225,8 @@ const Login = () => {
                 )}
                 <InputBase
                   type="password"
+                  autoComplete="current-password"
+                  inputProps={{ 'aria-label': 'Password' }}
                   name="password"
                   placeholder="Password"
                   onChange={formik.handleChange}
@@ -236,6 +241,12 @@ const Login = () => {
                 <GenericButton variant="primary" text="Login" type="submit" />
               </Box>
             </form>
+            <Typography variant="body2">
+              New to GatherHub?{' '}
+              <Box component={Link} href="/register" sx={{ color: 'inherit' }}>
+                Create an account
+              </Box>
+            </Typography>
           </Card>
         </Box>
         <Footer />
