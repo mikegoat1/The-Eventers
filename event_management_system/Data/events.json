@@ -1,242 +1,162 @@
 [
-    {
-      "name": "Tote Bag Giveaway",
-      "date": "2022-02-04T00:00:00.000Z",
-      "location": "6 Elmside Avenue",
-      "description": "Durable canvas tote bag, perfect for everyday use.",
-      "attendees": [],
-      "category": "Technology"
-    },
-    {
-      "name": "Choco-Peanut Treats Tasting",
-      "date": "2022-04-10T00:00:00.000Z",
-      "location": "7150 Mallory Trail",
-      "description": "Delicious clusters of peanuts and chocolate for a sweet treat.",
-      "attendees": [],
-      "category": "Technology"
-    },
-    {
-      "name": "Gardening Tools Fair",
-      "date": "2022-08-06T00:00:00.000Z",
-      "location": "96 Lakeland Crossing",
-      "description": "Complete set of gardening tools for outdoor tasks.",
-      "attendees": [],
-      "category": "Technology"
-    },
-    {
-      "name": "Superfood Salad Workshop",
-      "date": "2022-04-25T00:00:00.000Z",
-      "location": "8172 Commercial Point",
-      "description": "A nutritious salad with kale, quinoa, and a zesty lemon dressing.",
-      "attendees": [],
-      "category": "Education"
-    },
-    {
-      "name": "Quick Bites Chicken Tasting",
-      "date": "2022-04-11T00:00:00.000Z",
-      "location": "6 Dawn Road",
-      "description": "Crispy chicken nuggets for quick meals.",
-      "attendees": [],
-      "category": "Sports"
-    },
-    {
-      "name": "Coconut Hydration Station",
-      "date": "2022-11-04T00:00:00.000Z",
-      "location": "2 Starling Pass",
-      "description": "Refreshing coconut water packed with electrolytes for hydration.",
-      "attendees": [],
-      "category": "Education"
-    },
-    {
-      "name": "Rustic Bread Baking Demo",
-      "date": "2022-08-12T00:00:00.000Z",
-      "location": "8039 Basil Plaza",
-      "description": "Freshly baked rustic bread, perfect for sandwiches or dipping in olive oil.",
-      "attendees": [],
-      "category": "Health"
-    },
-    {
-      "name": "Beauty Travel Organizer Review",
-      "date": "2022-10-17T00:00:00.000Z",
-      "location": "81 Hovde Junction",
-      "description": "Stylish and spacious case for makeup and beauty products.",
-      "attendees": [],
-      "category": "Health"
-    },
-    {
-      "name": "Pecan Pie Prep Party",
-      "date": "2022-10-30T00:00:00.000Z",
-      "location": "77505 Dexter Road",
-      "description": "Sweet and nutty filling for delicious homemade pecan pie.",
-      "attendees": [],
-      "category": "Health"
-    },
-    {
-      "name": "Lunchbox Design Showcase",
-      "date": "2022-08-03T00:00:00.000Z",
-      "location": "97900 Dawn Point",
-      "description": "Fun lunchbox for kids with a sturdy design.",
-      "attendees": [],
-      "category": "Other"
-    },
-    {
-      "name": "Teriyaki Tofu Cooking Class",
-      "date": "2022-05-02T00:00:00.000Z",
-      "location": "26524 Anderson Lane",
-      "description": "Tofu stir-fried with fresh vegetables in teriyaki sauce.",
-      "attendees": [],
-      "category": "Other"
-    },
-    {
-      "name": "Relax & Read Bath Caddy Review",
-      "date": "2022-01-12T00:00:00.000Z",
-      "location": "28028 Porter Alley",
-      "description": "Expandable caddy for holding books, phones, and snacks while in the bath.",
-      "attendees": [],
-      "category": "Technology"
-    },
-    {
-      "name": "Smartwatch Fitness Expo",
-      "date": "2022-05-07T00:00:00.000Z",
-      "location": "6895 Bonner Plaza",
-      "description": "Stylish smartwatch with fitness tracking features.",
-      "attendees": [],
-      "category": "Health"
-    },
-    {
-      "name": "Kids Coding Bot Show",
-      "date": "2022-09-30T00:00:00.000Z",
-      "location": "43 Dahle Avenue",
-      "description": "Fun robot that engages kids with games and activities.",
-      "attendees": [],
-      "category": "Music"
-    },
-    {
-      "name": "Spring Roll Cooking Demo",
-      "date": "2022-12-10T00:00:00.000Z",
-      "location": "571 Loftsgordon Plaza",
-      "description": "Crispy spring rolls filled with vegetables.",
-      "attendees": [],
-      "category": "Education"
-    },
-    {
-      "name": "Pineapple Teriyaki Tasting",
-      "date": "2022-01-27T00:00:00.000Z",
-      "location": "358 Pierstorff Avenue",
-      "description": "A perfect blend of pineapple and teriyaki for stir-fry.",
-      "attendees": [],
-      "category": "Other"
-    },
-    {
-      "name": "Jewelry Travel Organizer Fair",
-      "date": "2022-10-08T00:00:00.000Z",
-      "location": "98069 Lakewood Gardens Lane",
-      "description": "Portable case to organize and protect jewelry on trips.",
-      "attendees": [],
-      "category": "Education"
-    },
-    {
-      "name": "Cheddar Cheese Sampling",
-      "date": "2022-04-12T00:00:00.000Z",
-      "location": "4734 Kipling Hill",
-      "description": "Creamy cheddar cheese slices, perfect for sandwiches and snacks.",
-      "attendees": [],
-      "category": "Music"
-    },
-    {
-      "name": "Winter Comfort Gear Fair",
-      "date": "2022-05-16T00:00:00.000Z",
-      "location": "189 Maywood Road",
-      "description": "Heated stool cover for extra comfort during winter.",
-      "attendees": [],
-      "category": "Other"
-    },
-    {
-      "name": "Taro Chips Tasting Tour",
-      "date": "2022-11-13T00:00:00.000Z",
-      "location": "41886 Summer Ridge Circle",
-      "description": "Crispy chips made from taro root, a wonderful snack.",
-      "attendees": [],
-      "category": "Technology"
-    },
-    {
-      "name": "Herbal Healing Workshop",
-      "date": "2022-01-24T00:00:00.000Z",
-      "location": "5108 Gateway Terrace",
-      "description": "A blend of dried herbs commonly used in Italian cooking.",
-      "attendees": [],
-      "category": "Health"
-    },
-    {
-      "name": "Cat Climber Showcase",
-      "date": "2022-11-24T00:00:00.000Z",
-      "location": "287 Summer Ridge Center",
-      "description": "Multi-level cat tree for climbing and scratching.",
-      "attendees": [],
-      "category": "Sports"
-    },
-    {
-      "name": "Solar Charger Tech Talk",
-      "date": "2022-09-16T00:00:00.000Z",
-      "location": "2871 Debs Way",
-      "description": "Solar-powered charger for smartphones and tablets.",
-      "attendees": [],
-      "category": "Technology"
-    },
-    {
-      "name": "Smart Lamp Innovation Fair",
-      "date": "2022-10-11T00:00:00.000Z",
-      "location": "040 Bartillon Place",
-      "description": "Adjustable lamp with multiple brightness levels and colors.",
-      "attendees": [],
-      "category": "Sports"
-    },
-    {
-      "name": "Travel Bottle Expo",
-      "date": "2022-09-12T00:00:00.000Z",
-      "location": "4 Lien Drive",
-      "description": "Leak-proof bottles for travel-sized toiletries.",
-      "attendees": [],
-      "category": "Other"
-    },
-    {
-      "name": "Pajama Comfort Fest",
-      "date": "2022-10-09T00:00:00.000Z",
-      "location": "5 Norway Maple Parkway",
-      "description": "Soft cotton pajama set for cozy nights in.",
-      "attendees": [],
-      "category": "Sports"
-    },
-    {
-      "name": "Bike Repair Workshop",
-      "date": "2022-03-08T00:00:00.000Z",
-      "location": "62549 Grover Point",
-      "description": "Essential tools for bike maintenance and repair.",
-      "attendees": [],
-      "category": "Sports"
-    },
-    {
-      "name": "Colorful Stir-Fry Cooking Class",
-      "date": "2022-01-13T00:00:00.000Z",
-      "location": "69 Birchwood Park",
-      "description": "Frozen mix of colorful stir-fry veggies.",
-      "attendees": [],
-      "category": "Technology"
-    },
-    {
-      "name": "Pet Hair Solutions Demo",
-      "date": "2022-04-01T00:00:00.000Z",
-      "location": "52 Dixon Street",
-      "description": "Effective roller for removing pet hair from furniture.",
-      "attendees": [],
-      "category": "Technology"
-    },
-    {
-      "name": "Sandwich Sauce Sampling",
-      "date": "2022-05-01T00:00:00.000Z",
-      "location": "442 Mesta Parkway",
-      "description": "Creamy mayonnaise, perfect for salads and sandwiches.",
-      "attendees": [],
-      "category": "Other"
-    }
-  ]
+  {
+    "name": "Courtyard Jazz Night",
+    "daysFromNow": 3,
+    "time": "19:00",
+    "location": "Maple Street Courtyard",
+    "category": "Music",
+    "organizer": "mgoldec",
+    "attendeeCount": 18,
+    "description": "A relaxed evening of live jazz under string lights. Bring a blanket, grab a seat and stay for the open jam after the second set."
+  },
+  {
+    "name": "Morning Pickup Basketball",
+    "daysFromNow": 5,
+    "time": "09:00",
+    "location": "Riverside Park Courts",
+    "category": "Sports",
+    "organizer": "ahilhouse8",
+    "attendeeCount": 14,
+    "description": "Friendly half-court games for all levels. We mix the teams each week, so come solo or bring a friend. Water and a spare ball provided."
+  },
+  {
+    "name": "Intro to Web Accessibility",
+    "daysFromNow": 8,
+    "time": "18:30",
+    "location": "Northside Library, Room B",
+    "category": "Technology",
+    "organizer": "mgoldec",
+    "attendeeCount": 11,
+    "description": "Learn how people use screen readers and keyboards, then test a real website together. Bring a laptop. No coding experience needed."
+  },
+  {
+    "name": "Community Garden Work Day",
+    "daysFromNow": 10,
+    "time": "10:00",
+    "location": "Elm Street Community Garden",
+    "category": "Other",
+    "organizer": "clombardom",
+    "attendeeCount": 9,
+    "description": "Help us prep the raised beds for planting. Tools, gloves and hot coffee provided. Kids are welcome with an adult."
+  },
+  {
+    "name": "Sunrise Yoga by the Lake",
+    "daysFromNow": 12,
+    "time": "07:00",
+    "location": "Lakeview Pavilion",
+    "category": "Health",
+    "organizer": "dpeckhama",
+    "attendeeCount": 12,
+    "description": "A gentle one-hour flow for beginners and regulars alike. Bring a mat and a warm layer. We meet rain or shine under the pavilion."
+  },
+  {
+    "name": "Beginner Pottery Workshop",
+    "daysFromNow": 15,
+    "time": "13:00",
+    "location": "Clay & Co. Studio",
+    "category": "Education",
+    "organizer": "clombardom",
+    "attendeeCount": 8,
+    "description": "Throw your first bowl on the wheel with two patient instructors. Clay, glaze and firing are included, and pieces are ready in two weeks."
+  },
+  {
+    "name": "Neighborhood Chili Cook-Off",
+    "daysFromNow": 18,
+    "time": "12:00",
+    "location": "Fire Station 9 Parking Lot",
+    "category": "Other",
+    "organizer": "mgoldec",
+    "attendeeCount": 24,
+    "description": "Twelve pots, one trophy. Enter your recipe or come hungry and vote for your favorite. Vegetarian options available."
+  },
+  {
+    "name": "Open Mic at the Corner Cafe",
+    "daysFromNow": 21,
+    "time": "19:30",
+    "location": "Corner Cafe",
+    "category": "Music",
+    "organizer": "ahilhouse8",
+    "attendeeCount": 15,
+    "description": "Songs, poems, stories and first-timers. Sign up at the door for a seven-minute slot. All ages until 9 PM."
+  },
+  {
+    "name": "Build Your First Mobile App",
+    "daysFromNow": 24,
+    "time": "10:00",
+    "location": "Harbor Makerspace",
+    "category": "Technology",
+    "organizer": "mgoldec",
+    "attendeeCount": 16,
+    "description": "A hands-on workshop that takes you from a blank screen to a working app on your own phone. Basic JavaScript helps."
+  },
+  {
+    "name": "Community 5K Fun Run",
+    "daysFromNow": 29,
+    "time": "08:00",
+    "location": "City Hall Plaza",
+    "category": "Sports",
+    "organizer": "dpeckhama",
+    "attendeeCount": 22,
+    "description": "Run it, walk it or push a stroller. The flat loop starts and ends at the plaza, with music and oranges at the finish."
+  },
+  {
+    "name": "Home Cooking: Fresh Pasta",
+    "daysFromNow": 33,
+    "time": "17:30",
+    "location": "Oak Avenue Community Kitchen",
+    "category": "Education",
+    "organizer": "clombardom",
+    "attendeeCount": 10,
+    "description": "Make pasta dough from scratch, shape it three ways and sit down to eat it together. Ingredients and aprons provided."
+  },
+  {
+    "name": "Free Health Screening Day",
+    "daysFromNow": 38,
+    "time": "09:00",
+    "location": "Westside Recreation Center",
+    "category": "Health",
+    "organizer": "dpeckhama",
+    "attendeeCount": 7,
+    "description": "Drop in for free blood pressure and vision checks, plus a Q&A with local nurses. No appointment needed."
+  },
+  {
+    "name": "Juniper Street Block Party",
+    "daysFromNow": 52,
+    "time": "14:00",
+    "location": "400 block of Juniper Street",
+    "category": "Other",
+    "organizer": "mgoldec",
+    "attendeeCount": 27,
+    "description": "Live music, lawn games, a bake sale and a long shared table. Bring a dish if you can, and a neighbor if you have one."
+  },
+  {
+    "name": "Retro Game Night",
+    "daysFromNow": -6,
+    "time": "18:00",
+    "location": "Harbor Makerspace",
+    "category": "Technology",
+    "organizer": "mgoldec",
+    "attendeeCount": 13,
+    "description": "Classic consoles, a racing tournament and plenty of spare controllers. Snacks provided."
+  },
+  {
+    "name": "Community Coat Drive",
+    "daysFromNow": -17,
+    "time": "11:00",
+    "location": "Northside Library",
+    "category": "Other",
+    "organizer": "mgoldec",
+    "attendeeCount": 19,
+    "description": "Drop off clean, gently used coats for families in the neighborhood, or help us sort and pack donations."
+  },
+  {
+    "name": "Community Choir Sing-Along",
+    "daysFromNow": -34,
+    "time": "18:30",
+    "location": "Maple Street Courtyard",
+    "category": "Music",
+    "organizer": "mgoldec",
+    "attendeeCount": 21,
+    "description": "Familiar songs, hot cocoa and no auditions. Song sheets provided for everyone."
+  }
+]

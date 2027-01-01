@@ -1,7 +1,8 @@
 import connectToDatabase from '../lib/mongoose';
-import { Event, Rsvp } from '../models/index';
+import { Event, Message, Reminder, Rsvp } from '../models/index';
 import { validationResult } from 'express-validator';
 import mongoose from 'mongoose';
+import { toSearchPattern } from '../utils/toSearchPattern';
 
 const isValidObjectId = (id) => mongoose.Types.ObjectId.isValid(id);
 
@@ -27,7 +28,8 @@ export const getAllEvents = async (req, res) => {
   // /api/events?search=party (search events)
   // /api/events?category=Music (filter by category)
   // /api/events?search=party&category=Music (combined search and filter)
-  const { search, category } = req.query;
+  const search = toSearchPattern(req.query.search);
+  const { category } = req.query;
   let filter = {};
   try {
     await connectToDatabase();
@@ -40,7 +42,7 @@ export const getAllEvents = async (req, res) => {
     }
 
     if (category) {
-      filter.category = category;
+      filter.category = String(category);
     }
 
     const events = await Event.find(filter);
@@ -173,6 +175,11 @@ export const deleteEvent = async (req, res, id) => {
       return res.status(403).json({ message: 'Forbidden' });
     }
     await event.deleteOne();
+    await Promise.all(
+      [Rsvp, Message, Reminder].map((Model) =>
+        Model.deleteMany({ eventId: id })
+      )
+    );
     res.status(200).json({ message: 'Event deleted' });
   } catch (error) {
     console.error('Error deleting event:', error);

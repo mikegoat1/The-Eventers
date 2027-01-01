@@ -4,6 +4,25 @@ import connectToDatabase from '../lib/mongoose';
 import * as cookie from 'cookie';
 import { User } from '../models';
 
+const MIN_USERNAME_LENGTH = 3;
+const MIN_PASSWORD_LENGTH = 6;
+
+const isNonEmptyString = (value) =>
+  typeof value === 'string' && value.trim().length > 0;
+
+const getRegistrationError = (username, password) => {
+  if (
+    !isNonEmptyString(username) ||
+    username.trim().length < MIN_USERNAME_LENGTH
+  ) {
+    return `Username must be at least ${MIN_USERNAME_LENGTH} characters`;
+  }
+  if (typeof password !== 'string' || password.length < MIN_PASSWORD_LENGTH) {
+    return `Password must be at least ${MIN_PASSWORD_LENGTH} characters`;
+  }
+  return null;
+};
+
 const getJwtSecret = () => {
   const secret = process.env.JWT_SECRET;
   if (!secret) {
@@ -13,12 +32,16 @@ const getJwtSecret = () => {
 };
 
 export const register = async (req, res) => {
-  const { username, password } = req.body;
+  const { username, password } = req.body || {};
+  const registrationError = getRegistrationError(username, password);
+  if (registrationError) {
+    return res.status(400).json({ message: registrationError });
+  }
 
   try {
     await connectToDatabase();
     const secret = getJwtSecret();
-    const normalizedUsername = username?.toLowerCase();
+    const normalizedUsername = username.trim().toLowerCase();
 
     let user = await User.findOne({ username: normalizedUsername });
     if (user) {
@@ -53,6 +76,11 @@ export const register = async (req, res) => {
     );
     res.status(201).json({ message: 'Register successful', userId: user._id });
   } catch (err) {
+    // Two sign-ups for one username can pass the lookup together; the unique
+    // index rejects the second.
+    if (err.code === 11000) {
+      return res.status(400).json({ message: 'User already exists' });
+    }
     console.error(err);
     if (err.message.includes('JWT_SECRET')) {
       return res
@@ -64,11 +92,15 @@ export const register = async (req, res) => {
 };
 
 export const login = async (req, res) => {
-  const { username, password } = req.body;
+  const { username, password } = req.body || {};
+  if (!isNonEmptyString(username) || typeof password !== 'string') {
+    return res.status(400).json({ message: 'Invalid credentials' });
+  }
+
   try {
     await connectToDatabase();
     const secret = getJwtSecret();
-    const normalizedUsername = username?.toLowerCase();
+    const normalizedUsername = username.trim().toLowerCase();
 
     let user = await User.findOne({ username: normalizedUsername });
 

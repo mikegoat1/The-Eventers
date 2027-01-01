@@ -4,7 +4,7 @@ import {
   deleteEvent,
   updateEvent,
 } from '../src/controllers/eventControllers';
-import { Event, Rsvp } from '../src/models/index';
+import { Event, Message, Reminder, Rsvp } from '../src/models/index';
 
 jest.mock('../src/lib/mongoose', () => jest.fn().mockResolvedValue({}));
 jest.mock('../src/models/index', () => {
@@ -16,7 +16,10 @@ jest.mock('../src/models/index', () => {
     Event,
     Rsvp: {
       findOneAndUpdate: jest.fn(),
+      deleteMany: jest.fn(),
     },
+    Message: { deleteMany: jest.fn() },
+    Reminder: { deleteMany: jest.fn() },
   };
 });
 
@@ -100,6 +103,9 @@ describe('Event controller authorization', () => {
 
     expect(res._getStatusCode()).toBe(200);
     expect(event.deleteOne).toHaveBeenCalledTimes(1);
+    [Rsvp, Message, Reminder].forEach((Model) => {
+      expect(Model.deleteMany).toHaveBeenCalledWith({ eventId: EVENT_ID });
+    });
   });
 
   it('rejects event deletion from non-organizers', async () => {
@@ -117,6 +123,7 @@ describe('Event controller authorization', () => {
     expect(res._getStatusCode()).toBe(403);
     expect(res._getJSONData()).toEqual({ message: 'Forbidden' });
     expect(event.deleteOne).not.toHaveBeenCalled();
+    expect(Rsvp.deleteMany).not.toHaveBeenCalled();
   });
 
   it('ignores client-supplied attendees when creating an event', async () => {

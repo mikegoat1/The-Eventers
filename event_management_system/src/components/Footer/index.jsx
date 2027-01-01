@@ -16,6 +16,8 @@ const Footer = () => {
         }}
       >
         <Typography
+          // Login and register are prerendered, so their year can be older.
+          suppressHydrationWarning
           variant="h6"
           component="p"
           sx={{
@@ -25,7 +27,7 @@ const Footer = () => {
             fontWeight: 700,
           }}
         >
-          © 2025 GatherHub. All rights reserved.
+          © {new Date().getFullYear()} GatherHub. All rights reserved.
         </Typography>
       </AppBar>
     </Box>

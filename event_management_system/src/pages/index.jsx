@@ -37,7 +37,7 @@ const Home = ({ user }) => {
       <Navbar title="GATHERHUB" user={user} />
       <HeroSection title="Welcome to GatherHub" />
       <MissionStatement />
-      <Carousel user={user} maxItems={6} />
+      <Carousel maxItems={6} />
       <Footer />
     </Box>
   );

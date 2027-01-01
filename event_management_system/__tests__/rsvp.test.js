@@ -1,19 +1,49 @@
 import { createMocks } from 'node-mocks-http';
 import {
+  getRsvp,
   createRsvp,
   updateRsvp,
   deleteRsvp,
 } from '../src/controllers/rsvpController';
 import Rsvp from '../src/models/Rsvp';
+import Event from '../src/models/Event';
 
 jest.mock('../src/lib/mongoose');
 jest.mock('../src/models/Rsvp');
 jest.mock('../src/models/Event', () => ({
+  exists: jest.fn().mockResolvedValue({ _id: 'event' }),
   findByIdAndUpdate: jest.fn().mockResolvedValue({}),
 }));
 describe('RSVP API', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+  });
+
+  describe('GET /api/rsvp', () => {
+    it.each([
+      ['mixed', [null, { _id: 'live', name: 'Live' }], ['live']],
+      ['all deleted', [null, null], []],
+      ['empty', [], []],
+    ])(
+      'returns only surviving events for %s records',
+      async (_, events, ids) => {
+        const { req, res } = createMocks({ method: 'GET' });
+        req.userId = 'attendee';
+        Rsvp.find = jest.fn().mockReturnValue({
+          populate: jest
+            .fn()
+            .mockResolvedValue(events.map((eventId) => ({ eventId }))),
+        });
+
+        await getRsvp(req, res);
+
+        expect(Rsvp.find).toHaveBeenCalledWith({ userId: 'attendee' });
+        expect(res._getStatusCode()).toBe(200);
+        expect(res._getJSONData().events.map((event) => event._id)).toEqual(
+          ids
+        );
+      }
+    );
   });
 
   describe('POST /api/rsvp', () => {
@@ -26,6 +56,21 @@ describe('RSVP API', () => {
 
       expect(res._getStatusCode()).toBe(405);
       expect(res._getJSONData()).toEqual({ message: 'Method Not Allowed' });
+    });
+
+    it('returns 404 when the event does not exist', async () => {
+      Event.exists.mockResolvedValueOnce(null);
+      Rsvp.findOne = jest.fn();
+      const { req, res } = createMocks({
+        method: 'POST',
+        body: { eventId: '507f1f77bcf86cd799439021', status: 'attending' },
+      });
+      req.userId = 'userId123';
+
+      await createRsvp(req, res);
+
+      expect(res._getStatusCode()).toBe(404);
+      expect(Rsvp.findOne).not.toHaveBeenCalled();
     });
 
     it('should return 200 if RSVP is created successfully', async () => {

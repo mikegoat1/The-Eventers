@@ -1,7 +1,9 @@
-# Event Management System
+# GatherHub
+
+**Live demo:** https://eventmanagementsystem-peach.vercel.app
 
 ## Overview
-The Event Management System is a platform designed to simplify the organization and management of events. It enables users to create events, RSVP, set reminders, and post messages on each event's discussion board, with analytics for organizers. This repository contains the codebase and documentation for the project.
+GatherHub is a platform designed to simplify the organization and management of events. It enables users to create events, RSVP, set reminders, and post messages on each event's discussion board, with analytics for organizers. This repository contains the codebase and documentation for the project.
 
 ---
 
@@ -25,7 +27,7 @@ The Event Management System is a platform designed to simplify the organization 
 
 ## Features
 1. **User Authentication and Profile Management**  
-   Secure login and profile customization using JWT.
+   Secure login using JWT, with a profile page showing your RSVPs, published events and analytics.
 
 2. **Event Creation and Management**  
    Tools for users to organize events, manage details, and update attendees.
@@ -70,8 +72,10 @@ The Event Management System is a platform designed to simplify the organization 
 4. Optionally load sample data:
    ```bash
    npm run seed:users
-   npm run seed:events
+   npm run seed:events              # preview only
+   npm run seed:events -- --apply   # load the sample events
    ```
+   Sample events are fictional and dated relative to today, so run the last command again to refresh them. It saves a backup first and leaves events created by users alone.
 5. Start the dev server at http://localhost:3000:
    ```bash
    npm run dev

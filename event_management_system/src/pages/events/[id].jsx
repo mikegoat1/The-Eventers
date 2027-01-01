@@ -131,6 +131,7 @@ const SingleEvent = ({ user }) => {
   const router = useRouter();
 
   const [event, setEvent] = useState(null);
+  const [loadError, setLoadError] = useState('');
   const [isAttending, setIsAttending] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [editForm, setEditForm] = useState(getEditFormValues(null));
@@ -160,12 +161,18 @@ const SingleEvent = ({ user }) => {
   useEffect(() => {
     const fetchEvent = async () => {
       if (!router.isReady) return;
+      setLoadError('');
       try {
         const res = await axios.get(`/events/${router.query.id}`);
         setEvent(res.data);
         setEditForm(getEditFormValues(res.data));
       } catch (error) {
         console.error('Error fetching event:', error);
+        setLoadError(
+          [400, 404].includes(error.response?.status)
+            ? 'We could not find this event. It may have been removed.'
+            : 'We could not load this event. Please refresh to try again.'
+        );
       }
     };
     fetchEvent();
@@ -184,7 +191,7 @@ const SingleEvent = ({ user }) => {
   }, [fetchMessages]);
 
   const handleBack = () => {
-    router.push('/');
+    router.push('/events');
   };
 
   const handleSnackbarClose = () => {
@@ -431,9 +438,13 @@ const SingleEvent = ({ user }) => {
             px: 2,
           }}
         >
-          <Typography variant="h4">
-            {event?.name ? 'Event Details' : 'Loading event...'}
-          </Typography>
+          {loadError ? (
+            <Alert severity="error">{loadError}</Alert>
+          ) : (
+            <Typography variant="h4" component="h1">
+              {event ? 'Event Details' : 'Loading event...'}
+            </Typography>
+          )}
           {event && (
             <GenericCard
               name={event.name}

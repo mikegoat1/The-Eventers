@@ -13,6 +13,7 @@ import Alert from '@mui/material/Alert';
 
 import { useRouter } from 'next/router';
 import Image from 'next/image';
+import Link from 'next/link';
 
 // --- Block Party auth surfaces (all values resolved from theme tokens) ---
 
@@ -209,7 +210,7 @@ const Register = () => {
               component="p"
               color="text.secondary"
             >
-              Whats your Email?
+              Pick a username and password to get started.
             </Typography>
             {submitError && (
               <Alert
@@ -226,9 +227,11 @@ const Register = () => {
             <form onSubmit={formik.handleSubmit}>
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 <InputBase
-                  type="username"
+                  type="text"
+                  autoComplete="username"
+                  inputProps={{ 'aria-label': 'Username' }}
                   name="username"
-                  placeholder="Email or Username"
+                  placeholder="Username"
                   onChange={formik.handleChange}
                   value={formik.values.username}
                   sx={fieldSx}
@@ -242,6 +245,8 @@ const Register = () => {
                   <>
                     <InputBase
                       type="password"
+                      autoComplete="new-password"
+                      inputProps={{ 'aria-label': 'Password' }}
                       name="password"
                       placeholder="Password"
                       onChange={formik.handleChange}
@@ -264,6 +269,12 @@ const Register = () => {
                 </Box>
               </Box>
             </form>
+            <Typography variant="body2">
+              Already have an account?{' '}
+              <Box component={Link} href="/login" sx={{ color: 'inherit' }}>
+                Log in
+              </Box>
+            </Typography>
           </Card>
         </Box>
         <Footer />
