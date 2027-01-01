@@ -1,8 +1,9 @@
 import connectToDatabase from '../lib/mongoose';
 import { Event } from '../models';
+import { toSearchPattern } from '../utils/toSearchPattern';
 
 export const searchEvents = async (req, res) => {
-  const { keyword } = req.query;
+  const keyword = toSearchPattern(req.query.keyword);
 
   try {
     await connectToDatabase();

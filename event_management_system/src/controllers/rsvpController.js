@@ -65,6 +65,10 @@ export const createRsvp = async (req, res) => {
   try {
     await connectToDatabase();
 
+    if (!(await Event.exists({ _id: eventId }))) {
+      return res.status(404).json({ message: 'Event not found' });
+    }
+
     // Check if RSVP already exists
     let rsvp = await Rsvp.findOne({ eventId, userId });
 
