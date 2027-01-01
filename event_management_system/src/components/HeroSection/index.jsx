@@ -62,6 +62,8 @@ const HeroSection = ({ title }) => {
             sx={{
               position: 'relative',
               display: 'inline-block',
+              // Keeps the swipe above the page background without the animation.
+              isolation: 'isolate',
               // Hand-drawn highlighter swipe behind the key word.
               '&::before': {
                 content: '""',
