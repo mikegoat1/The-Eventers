@@ -142,7 +142,7 @@ export const createEvent = async (req, res) => {
       await Rsvp.findOneAndUpdate(
         { eventId: event._id, userId: organizer },
         { status: 'attending' },
-        { upsert: true, new: true }
+        { upsert: true, returnDocument: 'after' }
       );
       await Event.findByIdAndUpdate(event._id, {
         $addToSet: { attendees: organizer },

@@ -52,7 +52,7 @@ GatherHub is a platform designed to simplify the organization and management of 
 ## How to Run
 
 ### Requirements
-- Node.js 18.17 or later
+- Node.js 20.19 or later
 - A MongoDB database (local or Atlas)
 
 ### Setup

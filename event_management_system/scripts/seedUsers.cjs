@@ -34,7 +34,7 @@ const seedUsers = async () => {
           password: hashedPassword,
           createdAt: userData.createdAt,
         },
-        { upsert: true, new: true }
+        { upsert: true, returnDocument: 'after' }
       );
     }
 
