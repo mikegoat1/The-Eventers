@@ -38,6 +38,21 @@ const toEventDate = ({ daysFromNow, time }) => {
   return new Date(`${day}T${time}:00-08:00`);
 };
 
+// Some originals may still exist if a run stopped part way, so restoring
+// replaces them instead of failing on a duplicate id.
+const putBack = async (collection, documents) => {
+  if (documents.length === 0) return;
+  await collection.bulkWrite(
+    documents.map((document) => ({
+      replaceOne: {
+        filter: { _id: document._id },
+        replacement: document,
+        upsert: true,
+      },
+    }))
+  );
+};
+
 const insertAll = async (collection, documents) => {
   if (documents.length > 0) await collection.insertMany(documents);
 };
@@ -52,7 +67,7 @@ const restore = async (db, file) => {
     await db.collection(name).deleteMany({ eventId: { $in: inserted } });
   }
   for (const name of ['events', ...RELATED]) {
-    await insertAll(db.collection(name), backup[name]);
+    await putBack(db.collection(name), backup[name]);
   }
   console.log(`Restored ${backup.events.length} events from ${file}.`);
 };

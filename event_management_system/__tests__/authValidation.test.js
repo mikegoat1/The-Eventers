@@ -1,4 +1,5 @@
 import { createMocks } from 'node-mocks-http';
+import bcrypt from 'bcryptjs';
 import { login, register } from '../src/controllers/authControllers';
 import User from '../src/models/User';
 
@@ -40,6 +41,18 @@ describe('auth input checks', () => {
 
     expect(res._getStatusCode()).toBe(400);
     expect(User.findOne).not.toHaveBeenCalled();
+  });
+
+  it('accepts a password made of spaces, as registration does', async () => {
+    const password = '      ';
+    User.findOne.mockResolvedValue({
+      _id: 'userId',
+      password: await bcrypt.hash(password, 4),
+    });
+
+    const res = await call(login, { username: 'tester', password });
+
+    expect(res._getStatusCode()).toBe(200);
   });
 
   it('reports a username taken by a simultaneous sign-up', async () => {
