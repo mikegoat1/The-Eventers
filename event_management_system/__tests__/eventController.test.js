@@ -160,7 +160,7 @@ describe('Event controller authorization', () => {
     expect(Rsvp.findOneAndUpdate).toHaveBeenCalledWith(
       { eventId: EVENT_ID, userId: USER_ID },
       { status: 'attending' },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     );
   });
 });
