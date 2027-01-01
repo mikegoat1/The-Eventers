@@ -1,11 +1,11 @@
 import { createMocks } from 'node-mocks-http';
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import registerHandler from '../src/pages/api/auth/register';
 import User from '../src/models/User';
 
 jest.mock('../src/lib/mongoose');
 jest.mock('../src/models/User');
-jest.mock('bcrypt');
+jest.mock('bcryptjs');
 
 beforeAll(() => {
   process.env.JWT_SECRET = 'mocksecret';

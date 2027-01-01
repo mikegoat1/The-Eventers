@@ -30,6 +30,8 @@ async function connectToDatabase() {
         return mongoose;
       })
       .catch((error) => {
+        // Forget the failed attempt so the next request can try again.
+        cached.promise = null;
         console.error('Error connecting to MongoDB:', error);
         throw error;
       });

@@ -1,5 +1,5 @@
 import { createMocks } from 'node-mocks-http';
-import bcrypt from 'bcrypt';
+import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { register, login } from '../src/controllers/authControllers';
 import registerHandler from '../src/pages/api/auth/register';
@@ -9,7 +9,7 @@ import User from '../src/models/User';
 
 jest.mock('../src/lib/mongoose');
 jest.mock('../src/models/User');
-jest.mock('bcrypt');
+jest.mock('bcryptjs');
 jest.mock('jsonwebtoken');
 
 describe('Auth Controllers', () => {
